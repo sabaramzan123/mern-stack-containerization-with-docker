@@ -20,4 +20,9 @@ EXPOSE 5173
 COPY . .
 
 # Run the specified command within the container
+# Create a non‑root user
+RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+# Switch to the non‑root user
+USER appuser
+# Start the application
 CMD ["npm", "run", "dev"]
